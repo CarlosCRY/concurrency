@@ -10,7 +10,15 @@ public class MainC {
         Cuenta account = new Cuenta(1000);
 
         Runnable dameDinero = () -> {
-            account.retirar(RETIRE);
+            try {
+                if (account.retirar(RETIRE)) {
+                    System.out.println("Saldo retirado");
+                } else {
+                    System.out.println("No se pudo retirar saldo");
+                };
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         };
 
         long sTime = System.nanoTime();
