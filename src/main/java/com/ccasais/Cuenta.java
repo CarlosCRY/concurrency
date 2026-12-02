@@ -8,7 +8,7 @@ public class Cuenta {
         this.saldo = saldoInicial;
     }
 
-    public boolean retirar(int cantidad) throws InterruptedException{
+    public synchronized boolean retirar(int cantidad) throws InterruptedException{
         if (saldo >= cantidad) {
             Thread.sleep(50);// 1. comprobar
             saldo = saldo - cantidad;     // 2. actuar
