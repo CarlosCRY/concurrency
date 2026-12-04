@@ -16,15 +16,17 @@ public class MainL {
 
         Runnable tarea = () -> {
             for (int i = 0; i < NUMBERS; i++) {
-                if (!lista.contains(i)) {
-                    lista.add(i);
+                synchronized (lista) {
+                    if (!lista.contains(i)) {
+                        lista.add(i);
+                    }
                 }
             }
         };
 
         long sTime = System.nanoTime();
 
-        try (ExecutorService pool = Executors.newFixedThreadPool(2)) {
+        try (ExecutorService pool = Executors.newFixedThreadPool(2)){
             for (int i = 0; i < 2; i++) {
                 pool.submit(tarea);
             }

@@ -8,13 +8,27 @@ public class Cuenta {
         this.saldo = saldoInicial;
     }
 
-    public synchronized boolean retirar(int cantidad) throws InterruptedException{
-        if (saldo >= cantidad) {
-            Thread.sleep(50);// 1. comprobar
+    public synchronized boolean retirar(int cantidad) {
+        if (saldo >= cantidad) {// 1. comprobar
             saldo = saldo - cantidad;     // 2. actuar
             return true;
         }
         return false;
+    }
+
+    public synchronized boolean ingresar(int cantidad) {
+        if (saldo >= cantidad) {
+            saldo = saldo + cantidad;
+            return true;
+        }
+        return false;
+    }
+
+    public synchronized void transferir(Cuenta destino, int cantidad) {
+        {
+            retirar(cantidad);
+            destino.ingresar(cantidad);
+        }
     }
 
     public int getSaldo() {
