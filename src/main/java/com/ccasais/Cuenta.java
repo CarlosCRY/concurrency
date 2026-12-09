@@ -16,18 +16,21 @@ public class Cuenta {
         return false;
     }
 
-    public synchronized boolean ingresar(int cantidad) {
-        if (saldo >= cantidad) {
-            saldo = saldo + cantidad;
-            return true;
-        }
-        return false;
+    public synchronized void ingresar(int cantidad) {
+        saldo = saldo + cantidad;
     }
 
-    public synchronized void transferir(Cuenta destino, int cantidad) {
-        {
-            retirar(cantidad);
-            destino.ingresar(cantidad);
+    public boolean transferir(Cuenta destino, int cantidad) {
+        Cuenta first = this;
+        Cuenta second = destino;
+        synchronized (first) {
+            synchronized (second) {
+                if (retirar(cantidad)) {
+                    destino.ingresar(cantidad);
+                    return true;
+                }
+                return false;
+            }
         }
     }
 

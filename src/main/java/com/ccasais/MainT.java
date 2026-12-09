@@ -16,16 +16,14 @@ public class MainT {
 
         long sTime = System.nanoTime();
 
-        try (ExecutorService pool = Executors.newFixedThreadPool(MOVEMENT * 2)) {
-            for (int i = 0; i < MOVEMENT; i++) {
-                pool.submit(tarea1);
-                pool.submit(tarea2);
-            }
+        try (ExecutorService pool = Executors.newFixedThreadPool(MOVEMENT)) {
+            pool.submit(tarea1);
+            pool.submit(tarea2);
         }
 
         long fTime = System.nanoTime();
 
-        System.out.println("Saldos restantes:\nCuenta 1" + account1.getSaldo() + "\nCuenta 2 " + account2.getSaldo());
+        System.out.println("Saldos restantes:\nCuenta 1: " + account1.getSaldo() + "\nCuenta 2: " + account2.getSaldo());
         System.out.println("Tiempo de procesamiento: " + ((fTime - sTime) / 1000));
 
     }
